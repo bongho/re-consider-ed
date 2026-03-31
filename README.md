@@ -2,38 +2,29 @@
 
 Curated [Claude Code](https://claude.ai/claude-code) skills — think before you act.
 
-A registry of reusable skills for Claude Code that help you make better decisions by structuring your thinking process.
+A marketplace of reusable skills for Claude Code.
 
-## Skills
-
-| Skill | Description | Category |
-|-------|-------------|----------|
-| [`/think`](skills/think/SKILL.md) | Unified epistemic checkpoint — structure decisions before execution | epistemic-protocols |
-
-## Installation
-
-Copy a skill into your Claude Code skills directory:
+## Quick Start
 
 ```bash
-# Clone the registry
-git clone https://github.com/bongho/re-consider-ed.git
+# Add marketplace
+claude plugin marketplace add bongho/re-consider-ed
 
-# Copy a skill to your project
-cp -r re-consider-ed/skills/think .claude/skills/think
+# Install a plugin
+claude plugin install think@re-consider-ed
+claude plugin install akiflow@re-consider-ed
 ```
 
-Or install directly:
+## Plugins
 
-```bash
-# One-liner for /think skill
-mkdir -p .claude/skills/think/references && \
-curl -sL https://raw.githubusercontent.com/bongho/re-consider-ed/main/skills/think/SKILL.md -o .claude/skills/think/SKILL.md && \
-curl -sL https://raw.githubusercontent.com/bongho/re-consider-ed/main/skills/think/references/heuristics.md -o .claude/skills/think/references/heuristics.md && \
-curl -sL https://raw.githubusercontent.com/bongho/re-consider-ed/main/skills/think/references/phase-specs.md -o .claude/skills/think/references/phase-specs.md && \
-curl -sL https://raw.githubusercontent.com/bongho/re-consider-ed/main/skills/think/references/ask-patterns.md -o .claude/skills/think/references/ask-patterns.md
-```
+| Plugin | Description | Category |
+|--------|-------------|----------|
+| [`think`](plugins/think/skills/think/SKILL.md) | Unified epistemic checkpoint — structure decisions before execution | epistemic-protocols |
+| [`akiflow`](plugins/akiflow/skills/akiflow/SKILL.md) | Akiflow task management — create, list, complete, delete, move tasks | productivity |
 
-## `/think` Skill
+---
+
+## `/think`
 
 A 6-phase epistemic protocol that detects cognitive deficits in your requests and guides you through structured decision-making:
 
@@ -57,18 +48,39 @@ A 6-phase epistemic protocol that detects cognitive deficits in your requests an
 | 4 | VALIDATE | Verification over Trust | Unaudited assumptions, untested patterns |
 | 5 | VERIFY | Understanding over Completion | Post-execution understanding gaps |
 
-### Key Differentiator: Metacognitive Transparency
+---
 
-Unlike traditional prompting, `/think` narrates its detection process in real-time, making the AI's reasoning visible:
+## `/akiflow`
+
+Akiflow API v5 task management via Python CLI. Pure stdlib, no external dependencies.
 
 ```
-[Scan] Analyzing "improve performance"...
-  - Signal S1b (imprecision) detected: target/scope/criteria unspecified
-  - confidence: High (0.85)
-
-[Phase 1 activated] Clarify (Articulation over Assumption)
-  - Basis: S1b — "performance" target unspecified (latency? throughput? memory?)
+/akiflow PR 리뷰하기 태스크 추가해줘
+/akiflow 오늘 할 일 목록 보여줘
+/akiflow "데이터 파이프라인 점검" 내일로 추가해줘, 우선순위 높음
+/akiflow 이 태스크 완료 처리해줘
+/akiflow 라벨 목록 보여줘
 ```
+
+### Commands
+
+| Command | Description |
+|---------|-------------|
+| `auth` | Setup authentication (auto-extract from browsers) |
+| `add` | Create a new task with date, priority, label |
+| `list` | List tasks with filters (today, date, all) |
+| `done` | Mark task as complete |
+| `delete` | Soft-delete a task |
+| `move` | Change task date |
+| `labels` | List all projects/labels |
+| `check` | Verify auth status |
+
+### Requirements
+
+- Python 3.8+ (stdlib only)
+- Akiflow account with active web session for initial auth
+
+---
 
 ## Contributing
 

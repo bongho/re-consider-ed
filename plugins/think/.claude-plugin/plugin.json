@@ -1,0 +1,12 @@
+{
+  "name": "think",
+  "version": "1.0.0",
+  "description": "Unified epistemic checkpoint — structure decisions before execution",
+  "author": {
+    "name": "bongho",
+    "url": "https://github.com/bongho"
+  },
+  "repository": "https://github.com/bongho/re-consider-ed",
+  "license": "MIT",
+  "keywords": ["epistemic", "decision-making", "metacognition"]
+}

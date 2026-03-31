@@ -1,0 +1,12 @@
+{
+  "name": "akiflow",
+  "version": "1.0.0",
+  "description": "Akiflow task management via Python CLI — create, list, complete, delete, move tasks",
+  "author": {
+    "name": "bongho",
+    "url": "https://github.com/bongho"
+  },
+  "repository": "https://github.com/bongho/re-consider-ed",
+  "license": "MIT",
+  "keywords": ["akiflow", "task-management", "productivity", "todo"]
+}
