@@ -1,0 +1,20 @@
+{
+  "name": "re-consider-ed",
+  "owner": {
+    "name": "bongho",
+    "url": "https://github.com/bongho"
+  },
+  "description": "Curated Claude Code skills — think before you act",
+  "plugins": [
+    {
+      "name": "think",
+      "description": "Unified epistemic checkpoint — structure decisions before execution",
+      "source": "./plugins/think"
+    },
+    {
+      "name": "akiflow",
+      "description": "Akiflow task management via Python CLI — create, list, complete, delete, move tasks",
+      "source": "./plugins/akiflow"
+    }
+  ]
+}
